@@ -1,36 +1,8 @@
-# 🎮 Simulator Project Name
+# World simulator
 
-Short description of what your simulator does.
+## Controls
 
----
-
-## 📌 Features
-
-* Feature 1
-* Feature 2
-* Feature 3
-
----
-
-## 🛠️ Requirements
-
-* Language / Engine (e.g., Python, C++, OpenGL)
-* OS (Windows / Linux / macOS)
-
----
-
-## 🚀 How to Run
-
-```bash
-# Example
-python main.py
-```
-
----
-
-## 🎮 Controls
-
-### 🔑 Controls Summary
+### Controls Summary
 
 ```md
 Arrow Keys: ↑ ↓ ← →
@@ -62,43 +34,3 @@ Letter Keys: P, L, I, R, E, Q, X, Z, W, S, A, D, F, G
 | `F` | Move red dot down |
 ```
 
----
-
-## 📸 Screenshots
-
-```md
-![Simulator Screenshot](screenshot.png)
-```
-
----
-
-## 📂 Project Structure
-
-```md
-project/
-│── main.py
-│── assets/
-│── README.md
-```
-
----
-
-## 🧪 Known Issues
-
-* Issue 1
-* Issue 2
-
----
-
-## 📄 License
-
-```md
-MIT License
-```
-
----
-
-## 🙌 Credits
-
-* Author: Your Name
-* Course / Institution (optional)

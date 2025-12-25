@@ -24,7 +24,7 @@ globalTimeVariable_changeCondition = "Not checked" # <- ("Not checked", "Checked
 
 # Wind
 windDirectionRotation = 280
-windSpeed = 0 # Wind speed of minimum 10 required to sustain uninterupted electricity
+windSpeed = 3 # Wind speed of minimum 10 required to sustain uninterupted electricity
 
 # Tree
 treePositionX                          = []
@@ -199,7 +199,7 @@ for i in range(0, 0): # <- Number of grasses
     grassVisible.append("Not visible")
     grassOccupiedStateByChicken.append("Not occupied")
 
-for i in range(0, 100): # <- Number of grasses
+for i in range(0, 200): # <- Number of grasses
     grassPositionX.append(int(random.randint(3700, 4800)))
     grassPositionY.append(int(random.randint(200, 5800)))
     grassPositionZ.append(0)
@@ -240,17 +240,22 @@ rainGravity = 100
 
 
 objX, objY, objZ = 0, 5000, 0
+objColor = [1, 0, 0]
 
 
 def TheObj(positionX, positionY, positionZ):
+    # Global variable for Object
+    global objX, objY, objZ, objColor
 
     glPushMatrix()  # Save the current matrix state
 
-    glColor3f(1, 0, 0)
+    glColor3f(objColor[0], objColor[1], objColor[2])
     glTranslatef(positionX, positionY, positionZ) 
     gluSphere(gluNewQuadric(), 100, 10, 10)  # parameters are: quadric, radius, slices, stacks
 
     glPopMatrix()  # Restore the previous matrix state
+
+    objColor = [1, 0, 0]
 
 
 def draw_text(x, y, text, font=GLUT_BITMAP_HELVETICA_18):
@@ -1337,7 +1342,7 @@ def draw_shapes():
 
 
 def keyboardListener(key, x, y):
-    global camera_pos, objX, objY, objZ
+    global camera_pos, objX, objY, objZ, objColor
     # Global variable for wind
     global windDirectionRotation, windSpeed
     # Global variable for earthquake
@@ -1354,24 +1359,89 @@ def keyboardListener(key, x, y):
     # # Move forward (W key)
     if key == b'w':
         objX -= 100
+        objColor = [1, .4, .4]
 
     # # Move backward (S key)
     if key == b's':
         objX += 100
+        objColor = [1, .4, .4]
 
     # # Rotate gun left (A key)
     if key == b'a':
         objY -= 100
+        objColor = [1, .4, .4]
 
     # # Rotate gun right (D key)
     if key == b'd':
         objY += 100
+        objColor = [1, .4, .4]
 
     if key == b'f':
         objZ -= 100
+        objColor = [1, .4, .4]
 
     if key == b'g':
         objZ += 100
+        objColor = [1, .4, .4]
+
+    # Generate tree
+    if key == b't':
+        # Check if object is inside tree generation area
+        if (-4800 <= objX <= 2300) and (200 <= objY <= 5600):
+            tempTik = 0
+            for i in range(0, len(treePositionX)):
+                if ((treePositionX[i] - 300) < objX < (treePositionX[i] + 300)) and ((treePositionY[i] - 300) < objY < (treePositionY[i] + 300)):
+                    tempTik = 1
+
+            if tempTik == 0:
+                # Place tree on the world
+                treePositionX.append(int(objX))
+                treePositionY.append(int(objY))
+                treePositionZ.append(0)
+
+                tempVarForTreeHeightAndTreeLifeTime = int(random.randint(5, 25))
+                
+                treeHeight.append(tempVarForTreeHeightAndTreeLifeTime)
+                treeLifeTime.append(tempVarForTreeHeightAndTreeLifeTime)
+                treeLivingState.append("Living")
+                treeShakingVariableList.append(int(random.randint(-2, 2)))
+                treeShakingVariable_tikList.append(1)
+                treeStandingState.append("Standing")
+                treeFellStateFellRotationDegree.append(0)
+                treeFellStateMomentWindDirectionDegree.append(windDirectionRotation)
+                treeEndurance.append(int(random.randint(40, 100)))
+
+                objColor = [0, 0, 1]
+
+    # Generate chicken egg
+    if key == b'o':
+        # Check if object is inside chicken egg generation area
+        if ((3000 <= objX <= 4900) and (200 <= objY <= 5900)) or ((-4900 <= objX <= 4900) and (6100 <= objY <= 7000)) or ((-4900 <= objX <= 100) and (7000 <= objY <= 7900)) or ((100 <= objX <= 1400) and (7000 <= objY <= 9900)) or ((1800 <= objX <= 2900) and (7400 <= objY <= 8900)) or ((2900 <= objX <= 4900) and (7400 <= objY <= 9900)):
+            tempTik = 0
+            for i in range(0, len(chickenEggPositionX)):
+                if ((chickenEggPositionX[i] - 60) < objX < (chickenEggPositionX[i] + 60)) and ((chickenEggPositionY[i] - 60) < objY < (chickenEggPositionY[i] + 60)):
+                    tempTik = 1
+
+            tempStreetLampostPositionX = [3700, 3700, -1900, -4800]
+            tempStreetLampostPositionY = [5800, 200, 7200, 7200]
+
+            if tempTik == 0:
+                for i in range(0, len(tempStreetLampostPositionX)):
+                    for i in range(0, len(tempStreetLampostPositionX)):
+                        if ((tempStreetLampostPositionX[i] - 150) < objX < (tempStreetLampostPositionX[i] + 150)) and ((tempStreetLampostPositionY[i] - 150) < objY < (tempStreetLampostPositionY[i] + 150)):
+                            tempTik = 1
+
+            if tempTik == 0:
+                # Place fertile egg on the world
+                chickenEggPositionX.append(int(objX))
+                chickenEggPositionY.append(int(objY))
+                chickenEggPositionZ.append(0)
+                chickenEggAge.append(0)
+                chickenEggFertility.append("Fertile")
+                chickenEggHatchState.append("Not hatched")
+
+                objColor = [0, 0, 1]
+
 
     # # Toggle cheat mode (C key)
     if key == b'e':
@@ -1505,6 +1575,8 @@ def setupCamera():
 
 
 def idle():
+    # Global variable for Object
+    global objX, objY, objZ, objColor
     # Global variable for Time
     global globalTimeVariable, globalTimeVariable_changeCondition
     # Global variable for Wind

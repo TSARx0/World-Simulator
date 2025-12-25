@@ -6,7 +6,7 @@
 
 ```md
 Arrow Keys: ↑ ↓ ← →
-Letter Keys: P, L, I, R, E, Q, X, Z, W, S, A, D, F, G
+Letter Keys: P, L, I, R, E, Q, X, Z, W, S, A, D, F, G, T, O
 ```
 
 ### 📋 Controls Table
@@ -33,6 +33,8 @@ Letter Keys: P, L, I, R, E, Q, X, Z, W, S, A, D, F, G
 | `D` | Move red dot right 
 | `G` | Move red dot up 
 | `F` | Move red dot down
+| `T` | Plant tree in the world
+| `O` | Put fertile egg in the world
 -----------------------------------------------
 ```
 
